@@ -1,5 +1,5 @@
 import { Scene } from "phaser";
-import { COLORS, SCENE_KEYS, TEXTURE_KEYS, TILE_SIZE } from "@/game/config/constants";
+import { COLORS, SCENE_KEYS, TEXTURE_KEYS, TILE_SIZE } from "../config/constants";
 
 /**
  * Memuat aset. Aset asli (public/assets) belum ada di Tahap 01,
