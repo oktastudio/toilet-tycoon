@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Game } from "phaser";
-import { eventBus } from "@/game/bridge/eventBus";
-import { GAME_PARENT_ID } from "@/game/config/constants";
+import { eventBus } from "../../game/bridge/eventBus";
+import { GAME_PARENT_ID } from "../../game/config/constants";
 
 export default function GameCanvas() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -19,7 +19,7 @@ export default function GameCanvas() {
     });
     const offFps = eventBus.on("game:fps", ({ fps }) => setFps(fps));
 
-    import("@/game/createGame").then(({ createGame }) => {
+    import("../../game/createGame").then(({ createGame }) => {
       if (cancelled || !containerRef.current) return;
       game = createGame(containerRef.current);
     });
