@@ -8,22 +8,29 @@ export type GameEvents = {
   "game:fps": { fps: number };
 };
 
-type Listener<T> = (payload: T) => void;
+type AnyListener = (payload: unknown) => void;
 
 class EventBus {
-  private listeners: { [K in keyof GameEvents]?: Set<Listener<GameEvents[K]>> } = {};
+  private listeners = new Map<keyof GameEvents, Set<AnyListener>>();
 
-  on<K extends keyof GameEvents>(event: K, listener: Listener<GameEvents[K]>): () => void {
-    const set = (this.listeners[event] ??= new Set()) as Set<Listener<GameEvents[K]>>;
-    set.add(listener);
+  on<K extends keyof GameEvents>(
+    event: K,
+    listener: (payload: GameEvents[K]) => void
+  ): () => void {
+    const fn = listener as unknown as AnyListener;
+    let set = this.listeners.get(event);
+    if (!set) {
+      set = new Set<AnyListener>();
+      this.listeners.set(event, set);
+    }
+    set.add(fn);
     return () => {
-      set.delete(listener);
+      set?.delete(fn);
     };
   }
 
   emit<K extends keyof GameEvents>(event: K, payload: GameEvents[K]): void {
-    const set = this.listeners[event] as Set<Listener<GameEvents[K]>> | undefined;
-    set?.forEach((listener) => listener(payload));
+    this.listeners.get(event)?.forEach((fn) => fn(payload));
   }
 }
 
