@@ -9,7 +9,8 @@ export const SCENE_KEYS = {
 } as const;
 
 export const TEXTURE_KEYS = {
-  TILE_FLOOR: "placeholder-tile-floor",
+  TILESET: "placeholder-tileset",
+  PLAYER: "placeholder-player",
 } as const;
 
 export const COLORS = {
@@ -20,3 +21,26 @@ export const COLORS = {
 } as const;
 
 export const TILE_SIZE = 32;
+
+export const PLAYER = {
+  /** Kecepatan jalan (piksel per detik). */
+  SPEED: 120,
+  /** Ukuran kotak tabrakan pemain (piksel). */
+  BODY_SIZE: 14,
+  /** Ukuran tekstur placeholder pemain (piksel). */
+  TEXTURE_SIZE: 24,
+} as const;
+
+export const CAMERA = {
+  /** Jumlah tile yang ingin terlihat pada sisi layar terpendek (menentukan zoom). */
+  TARGET_TILES: 10,
+  /** Kehalusan kamera mengikuti pemain (0-1, makin besar makin cepat). */
+  FOLLOW_LERP: 0.15,
+} as const;
+
+export const INPUT = {
+  /** Jari-jari joystick virtual (piksel layar). */
+  JOYSTICK_RADIUS: 56,
+  /** Gerakan di bawah nilai ini (0-1) dianggap diam. */
+  DEADZONE: 0.15,
+} as const;
