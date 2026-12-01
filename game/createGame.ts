@@ -24,6 +24,13 @@ export function createGame(parent: HTMLElement): Game {
     input: {
       activePointers: 3,
     },
+    physics: {
+      default: "arcade",
+      arcade: {
+        gravity: { x: 0, y: 0 },
+        debug: false,
+      },
+    },
     scene: [BootScene, PreloadScene, StationScene],
   });
 }
