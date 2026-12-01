@@ -1,7 +1,7 @@
 import { AUTO, Game, Scale } from "phaser";
-import { BootScene } from "@/game/scenes/BootScene";
-import { PreloadScene } from "@/game/scenes/PreloadScene";
-import { StationScene } from "@/game/scenes/StationScene";
+import { BootScene } from "./scenes/BootScene";
+import { PreloadScene } from "./scenes/PreloadScene";
+import { StationScene } from "./scenes/StationScene";
 
 /**
  * Pembuat instance Phaser. File ini mengimpor "phaser" secara statis, sehingga
